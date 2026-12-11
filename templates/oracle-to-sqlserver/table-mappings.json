@@ -1,0 +1,52 @@
+{
+  "rules": [
+    {
+      "filters": [],
+      "object-locator": {
+        "schema-name": "${SOURCE_SCHEMA}",
+        "table-name": "%"
+      },
+      "rule-action": "include",
+      "rule-id": "1",
+      "rule-name": "include-source-schema",
+      "rule-type": "selection"
+    },
+    {
+      "filters": [],
+      "object-locator": {
+        "schema-name": "${SOURCE_SCHEMA}",
+        "table-name": "TMP_%"
+      },
+      "rule-action": "exclude",
+      "rule-id": "2",
+      "rule-name": "exclude-dms-and-audit-scratch",
+      "rule-type": "selection"
+    },
+    {
+      "object-locator": {
+        "schema-name": "${SOURCE_SCHEMA}"
+      },
+      "old-value": null,
+      "rule-action": "rename",
+      "rule-id": "3",
+      "rule-name": "rename-schema-to-target",
+      "rule-target": "schema",
+      "rule-type": "transformation",
+      "value": "${TARGET_SCHEMA}"
+    },
+    {
+      "object-locator": {
+        "column-name": "USER",
+        "schema-name": "${SOURCE_SCHEMA}",
+        "table-name": "%"
+      },
+      "old-value": null,
+      "rule-action": "rename",
+      "rule-id": "4",
+      "rule-name": "rename-reserved-user-column",
+      "rule-target": "column",
+      "rule-type": "transformation",
+      "value": "app_user"
+    }
+  ]
+}

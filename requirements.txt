@@ -1,0 +1,11 @@
+# No third-party packages are required for demo mode, tests, template
+# rendering, or SQLite validation. Install only the driver you use:
+#
+# Oracle source (assessment):
+# oracledb>=2.0
+#
+# PostgreSQL target/source (validation against a live database):
+# psycopg[binary]>=3.1
+#
+# SQL Server target/source (validation against a live database):
+# pyodbc>=5.0   # also requires a Microsoft ODBC driver on the host
